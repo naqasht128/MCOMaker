@@ -114,7 +114,7 @@ from docx.shared import Pt
 
 # Application Metadata
 APP_NAME = "MCO Maker"
-APP_VERSION = "1.0.10"
+APP_VERSION = "1.0.11"
 APP_SUBTITLE = "Smart Electricity Meter Change Order Generator"
 LICENSE_API_URL = os.environ.get("LICENSE_API_URL", "https://mcomaker.vercel.app").rstrip("/")
 DEFAULT_BILL_URL = os.environ.get("BILL_URL", "https://bill.pitc.com.pk/pescobill").strip().rstrip("/")
@@ -1613,8 +1613,9 @@ class MCOMakerApp(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title(f"{APP_NAME} v{APP_VERSION} — {APP_SUBTITLE}")
-        self.geometry("640x630")
-        self.minsize(580, 540)
+        scale = max(1.0, self.winfo_fpixels("1i") / 96.0)
+        self.geometry(f"{int(640 * scale)}x{int(590 * scale)}")
+        self.minsize(int(580 * scale), int(540 * scale))
         self.configure(bg=BG_DARK)
         # Set application icon first
         try:
@@ -2643,7 +2644,8 @@ class MCOMakerApp(tk.Tk):
     def _show_about(self):
         dlg = tk.Toplevel(self)
         dlg.title("About MCO Maker")
-        dlg.geometry("480x420")
+        scale = max(1.0, dlg.winfo_fpixels("1i") / 96.0)
+        dlg.geometry(f"{int(480 * scale)}x{int(420 * scale)}")
         dlg.resizable(False, False)
         dlg.configure(bg=CARD_BG)
         dlg.transient(self)
@@ -2740,7 +2742,23 @@ class MCOMakerApp(tk.Tk):
         )
 
 
+def _enable_windows_dpi_awareness():
+    """Enable DPI awareness on Windows so Tkinter fonts render sharply on scaled displays."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        ctypes.windll.shcore.SetProcessDpiAwareness(1)
+    except Exception:
+        try:
+            import ctypes
+            ctypes.windll.user32.SetProcessDPIAware()
+        except Exception:
+            pass
+
+
 def start_app():
+    _enable_windows_dpi_awareness()
     app = MCOMakerApp()
     app.mainloop()
 

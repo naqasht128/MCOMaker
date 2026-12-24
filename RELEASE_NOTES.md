@@ -1,3 +1,3 @@
-# Release v1.0.10
+# Release v1.0.11
 
-Trim 52MB beta OCR model to 13MB default model and fix charmap encoding
+Fix blurry fonts on Windows 11 high-DPI displays and scale window and About dialog
